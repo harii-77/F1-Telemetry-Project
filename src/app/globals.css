@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --background: #e8eef4;
+  --foreground: #2d3748;
+
+  /* Claymorphism tokens */
+  --clay-bg: #dfe6ee;
+  --clay-card: #e2e9f1;
+  --clay-card-hover: #d8e0ea;
+  --clay-radius: 24px;
+  --clay-radius-sm: 16px;
+  --clay-radius-xs: 12px;
+
+  /* The signature clay shadow: outer drop + inset highlights */
+  --clay-shadow:
+    8px 8px 16px rgba(163, 177, 198, 0.6),
+    -6px -6px 14px rgba(255, 255, 255, 0.5),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.6),
+    inset -2px -2px 4px rgba(163, 177, 198, 0.4);
+
+  --clay-shadow-sm:
+    4px 4px 10px rgba(163, 177, 198, 0.5),
+    -3px -3px 8px rgba(255, 255, 255, 0.4),
+    inset 1px 1px 3px rgba(255, 255, 255, 0.5),
+    inset -1px -1px 3px rgba(163, 177, 198, 0.3);
+
+  --clay-shadow-pressed:
+    2px 2px 6px rgba(163, 177, 198, 0.4),
+    -2px -2px 6px rgba(255, 255, 255, 0.3),
+    inset 3px 3px 6px rgba(163, 177, 198, 0.5),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.4);
+
+  --clay-inset:
+    inset 3px 3px 6px rgba(163, 177, 198, 0.5),
+    inset -3px -3px 6px rgba(255, 255, 255, 0.5);
+
+  /* Soft pastel palette */
+  --pastel-red: #e8837c;
+  --pastel-blue: #7ca5e8;
+  --pastel-teal: #6ec5bd;
+  --pastel-yellow: #e8d06c;
+  --pastel-green: #8bc98e;
+  --pastel-pink: #d899be;
+  --pastel-orange: #e8a86c;
+  --pastel-purple: #a98ce8;
+  --pastel-lime: #a5d66c;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ── Claymorphism utility classes ── */
+
+.clay-card {
+  background: var(--clay-card);
+  border-radius: var(--clay-radius);
+  box-shadow: var(--clay-shadow);
+  border: none;
+}
+
+.clay-card-sm {
+  background: var(--clay-card);
+  border-radius: var(--clay-radius-sm);
+  box-shadow: var(--clay-shadow-sm);
+  border: none;
+}
+
+.clay-inset {
+  background: var(--clay-bg);
+  border-radius: var(--clay-radius-xs);
+  box-shadow: var(--clay-inset);
+}
+
+.clay-badge {
+  border-radius: var(--clay-radius-xs);
+  box-shadow: var(--clay-shadow-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.clay-select {
+  border-radius: var(--clay-radius-xs);
+  box-shadow: var(--clay-shadow-sm);
+  background: var(--clay-card);
+  font-weight: 600;
+  border: none;
+  transition: box-shadow 0.2s;
+  color: var(--foreground);
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23718096' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 28px;
+}
+
+.clay-select:focus {
+  box-shadow: var(--clay-shadow-pressed);
+  outline: none;
+}
+
+.clay-btn {
+  border-radius: var(--clay-radius-xs);
+  box-shadow: var(--clay-shadow-sm);
+  background: var(--clay-card);
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.clay-btn:active {
+  box-shadow: var(--clay-shadow-pressed);
+  transform: scale(0.97);
+}
+
+/* Custom scrollbar — soft clay */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--clay-bg);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #c4cdd8;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pastel-blue);
+}
